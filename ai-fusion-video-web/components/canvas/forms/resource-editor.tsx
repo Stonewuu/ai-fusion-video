@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CanvasSegmentedControl } from "../workspace/segmented-control";
+import { SegmentedControl } from "@/components/shared/segmented-control";
 import { Save, RotateCcw, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SafeImage } from "@/components/media/managed-image";
@@ -93,7 +93,7 @@ export function CanvasResourceEditor({
           {canvasTypeNames[resource.header.resourceType]}
           {dirty ? " · 有未保存草稿" : ""}
         </p>
-        <CanvasSegmentedControl
+        <SegmentedControl
           label="内容查看方式"
           value={mode}
           onChange={setMode}
@@ -158,7 +158,7 @@ export function CanvasResourceEditor({
       )}
       {form.pending && !form.saving && (
         <p role="status" className="text-sm text-muted-foreground">
-          还未确认上次保存是否完成。点击“再次确认”可查看结果，不会重复保存。
+          上次保存结果待确认，请点击“再次确认”。
         </p>
       )}
       {mode === "edit" ? (
